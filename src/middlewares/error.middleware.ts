@@ -6,6 +6,8 @@ import { env } from '../config/env.config';
 
 export function errorMiddleware (err: Error, req: Request, res: Response, next: NextFunction){
 
+    console.log(err);
+
     if(err instanceof AppError) {
         return res.status(err.statusCode).json({
             status: 'error',
@@ -38,8 +40,6 @@ export function errorMiddleware (err: Error, req: Request, res: Response, next: 
             });
         }
     }
-
-    console.log(err);
 
     return res.status(500).json({
         status: 'error',
