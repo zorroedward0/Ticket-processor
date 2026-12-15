@@ -4,6 +4,7 @@ import { errorMiddleware } from './middlewares/error.middleware';
 import https from 'https';
 import ticketRouters from './modules/tickets/ticket.routes';
 import dns from 'node:dns';
+import cors from 'cors';
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 dns.setDefaultResultOrder('ipv4first');
@@ -11,6 +12,8 @@ dns.setDefaultResultOrder('ipv4first');
 export function createApp(): Application {
 
     const app: Application = express();
+
+    app.use(cors()); 
 
     app.use(express.json({limit: env.JSON_BODY_LIMIT}));
 

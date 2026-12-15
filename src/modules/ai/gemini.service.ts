@@ -113,7 +113,7 @@ export class GeminiService implements TicketClassifier {
             if (jsonResponse.length !== data.length) {
                 throw new AppError('Error datos recibidos de Gemini incompletos.', 500);
             }
-
+            console.log(currentModel);
             return arrayCreateProcessedTicketSchema.parse(jsonResponse);
 
         } catch (error) {
@@ -124,7 +124,7 @@ export class GeminiService implements TicketClassifier {
                 return this.processTickets (data, index + 1);
             }
 
-            console.error(error);
+            console.error(`Error modelo gemini: ${error}`);
             throw new AppError('Error al procesar los tickets', 500);
         }
 

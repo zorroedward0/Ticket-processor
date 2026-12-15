@@ -39,6 +39,12 @@ export function errorMiddleware (err: Error, req: Request, res: Response, next: 
                 message: 'Registro no encontrado.',
             });
         }
+        if (err.code === 'P1001' || err.code === 'P2024') {
+            return res.status(503).json({
+                status: 'error',
+                message: 'No se pudo conectar con la base de datos. Intenta nuevamente.',
+            });
+        }
     }
 
     return res.status(500).json({
